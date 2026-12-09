@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import heroMath from "@/assets/hero-math.jpg";
 
+const STUDENT_FEEDBACK_URL = "https://docs.google.com/forms/d/1d4rkwxclHnzyoEi89CLobsJsAUALfWFo-2JObVESGOg/viewform";
+const TEACHER_FEEDBACK_URL = "https://docs.google.com/forms/d/1FBMx_rAUhJpq8kIkSACDfONo93pUOZpwa399y_wBu3E/viewform";
+
 export const Route = createFileRoute("/")({
   component: Landing,
 });
@@ -528,6 +531,27 @@ function CTA() {
           )}
         </form>
       )}
+      <p className="mx-auto mt-8 max-w-md text-sm text-muted-foreground">
+        Want to say more? Take the{" "}
+        <a
+          href={STUDENT_FEEDBACK_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-foreground underline underline-offset-4 hover:text-amber"
+        >
+          student survey
+        </a>{" "}
+        or the{" "}
+        <a
+          href={TEACHER_FEEDBACK_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-foreground underline underline-offset-4 hover:text-amber"
+        >
+          teacher survey
+        </a>
+        .
+      </p>
     </section>
   );
 }
@@ -538,7 +562,7 @@ function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted-foreground sm:flex-row">
         <div className="flex items-center gap-2">
           <LemmaMark />
-          <span>© {new Date().getFullYear()} Lemma. A student project. · <a href="/privacy" className="underline hover:text-foreground">Privacy policy</a></span>
+          <span>© {new Date().getFullYear()} Lemma. A student project. · <a href="/privacy" className="underline hover:text-foreground">Privacy policy</a> · <a href={STUDENT_FEEDBACK_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">Student feedback</a> · <a href={TEACHER_FEEDBACK_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">Teacher feedback</a></span>
         </div>
         <div className="font-mono text-xs uppercase tracking-widest">
           Made for the kid who loves problem 25.
